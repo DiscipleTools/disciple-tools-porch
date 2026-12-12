@@ -50,7 +50,7 @@ class DT_Porch_Landing extends DT_Magic_Url_Base
             $this->meta_description = get_post_meta( $post_id, 'porch_meta_description', true );
             if (empty( $this->meta_description )) {
                 $post = get_post( $post_id );
-                $this->meta_description = $post ? wp_trim_words( $post->post_content, 25, '...' ) : '';
+                $this->meta_description = $post && ! post_password_required( $post ) ? wp_trim_words( $post->post_content, 25, '...' ) : '';
             }
         }
 

@@ -75,6 +75,14 @@ class DT_Porch_Landing_Home extends DT_Magic_Url_Base
     public function body(){
         // body
         $my_postid = get_option( PORCH_LANDING_META_KEY . '_home_page' );
+        if ( 'publish' !== get_post_status( $my_postid ) ) {
+            echo 'No post found';
+            return;
+        }
+        if ( post_password_required( $my_postid ) ) {
+            echo get_the_password_form( $my_postid ); // @phpcs:ignore
+            return;
+        }
         $content_post = get_post( $my_postid );
         $content = $content_post->post_content;
         echo $content; // @phpcs:ignore
