@@ -127,12 +127,12 @@ class DT_Porch_Landing extends DT_Magic_Url_Base
     public function add_meta_tags() {
         $google_analytics_id = get_option( PORCH_LANDING_META_KEY . '_google_analytics_id' );
         if ( $google_analytics_id ) {
-            echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . $google_analytics_id . '"></script>';
+            echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr( rawurlencode( $google_analytics_id ) ) . '"></script>';
             echo '<script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag("js", new Date());
-            gtag("config", "' . $google_analytics_id . '");
+            gtag("config", "' . esc_js( $google_analytics_id ) . '");
             </script>';
         }
         if ( !empty( $this->meta_description )) {
