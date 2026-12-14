@@ -50,7 +50,7 @@ class DT_Porch_Landing extends DT_Magic_Url_Base
             $this->meta_description = get_post_meta( $post_id, 'porch_meta_description', true );
             if (empty( $this->meta_description )) {
                 $post = get_post( $post_id );
-                $this->meta_description = $post ? wp_trim_words( $post->post_content, 25, '...' ) : '';
+                $this->meta_description = $post && ! post_password_required( $post ) ? wp_trim_words( $post->post_content, 25, '...' ) : '';
             }
         }
 
@@ -127,12 +127,12 @@ class DT_Porch_Landing extends DT_Magic_Url_Base
     public function add_meta_tags() {
         $google_analytics_id = get_option( PORCH_LANDING_META_KEY . '_google_analytics_id' );
         if ( $google_analytics_id ) {
-            echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . $google_analytics_id . '"></script>';
+            echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr( rawurlencode( $google_analytics_id ) ) . '"></script>';
             echo '<script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag("js", new Date());
-            gtag("config", "' . $google_analytics_id . '");
+            gtag("config", "' . esc_js( $google_analytics_id ) . '");
             </script>';
         }
         if ( !empty( $this->meta_description )) {
