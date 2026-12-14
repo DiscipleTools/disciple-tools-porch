@@ -110,6 +110,7 @@ class DT_Porch_Landing extends DT_Magic_Url_Base
     }
 
     public function body(){
+        DT_Porch_Public_Queries::restrict();
         require_once( 'body.php' );
     }
 

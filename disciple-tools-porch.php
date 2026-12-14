@@ -99,6 +99,7 @@ class DT_Porch {
         // load required files
         require_once( 'landing-pages/roles-and-permissions.php' );
         require_once( 'landing-pages/landing-post-type.php' );
+        require_once( 'landing-pages/public-queries.php' );
         require_once( 'landing-pages/home.php' );
         require_once( 'landing-pages/landing.php' );
 
