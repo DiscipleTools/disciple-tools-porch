@@ -286,7 +286,7 @@ class DT_Porch_Landing_Post_Type
                 break;
             case 'porch_admin_notes' :
                 $admin_notes = get_post_meta( $post_id, 'porch_admin_notes', true );
-                echo $admin_notes;
+                echo esc_html( $admin_notes );
                 break;
         }
     }

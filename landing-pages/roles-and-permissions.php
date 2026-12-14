@@ -25,6 +25,17 @@ class DT_Porch_Landing_Roles
         add_filter( 'dt_set_roles_and_permissions', [ $this, 'dt_set_roles_and_permissions' ], 50, 1 );
         add_filter( 'dt_allow_rest_access', [ $this, 'dt_allow_rest_access' ] ); // allows access
         add_filter( 'allowed_wp_v2_paths', [ $this, 'dt_porch_allowed_wp_v2_paths' ], 10, 1 );
+        add_filter( 'rest_endpoints', [ $this, 'remove_application_password_endpoints' ], 20, 1 );
+    }
+
+    // The '/wp/v2/users' allowed path matches by prefix, so the application password routes it would expose are removed here.
+    public function remove_application_password_endpoints( $endpoints ) {
+        foreach ( array_keys( $endpoints ) as $path ) {
+            if ( strpos( $path, '/wp/v2/users/' ) === 0 && strpos( $path, '/application-passwords' ) !== false ) {
+                unset( $endpoints[ $path ] );
+            }
+        }
+        return $endpoints;
     }
 
     public function dt_set_roles_and_permissions( $expected_roles ){

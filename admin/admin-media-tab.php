@@ -28,6 +28,8 @@ class DT_Porch_Landing_Media_Tab {
             add_action( 'admin_notices', [ $this, 'admin_notices' ] );
         }
         add_filter( 'upload_mimes', [ $this, 'add_additional_mime_types' ], 1, 1 );
+        add_filter( 'upload_mimes', [ $this, 'remove_svg_mime_types' ], 999, 1 );
+        add_filter( 'wp_check_filetype_and_ext', [ $this, 'reject_svg_filetype' ], 999, 3 );
     } // End __construct()
 
     public function add_media_tab( $list ) {
@@ -45,6 +47,23 @@ class DT_Porch_Landing_Media_Tab {
         $mime_types['csv'] = 'text/csv'; //Adding photoshop files
         $mime_types['zip'] = 'application/zip'; //Adding photoshop files
         return $mime_types;
+    }
+
+    // SVG files can carry script that runs on the site origin, so only users trusted with unfiltered HTML may upload them.
+    public function remove_svg_mime_types( $mime_types ) {
+        if ( ! current_user_can( 'unfiltered_html' ) ) {
+            unset( $mime_types['svg'], $mime_types['svgz'] );
+        }
+        return $mime_types;
+    }
+
+    public function reject_svg_filetype( $data, $file, $filename ) {
+        $ext = strtolower( pathinfo( (string) $filename, PATHINFO_EXTENSION ) );
+        if ( in_array( $ext, [ 'svg', 'svgz' ], true ) && ! current_user_can( 'unfiltered_html' ) ) {
+            $data['ext'] = false;
+            $data['type'] = false;
+        }
+        return $data;
     }
 
     public function admin_notices() {

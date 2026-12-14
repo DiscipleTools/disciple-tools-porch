@@ -74,6 +74,7 @@ class DT_Porch_Landing_Home extends DT_Magic_Url_Base
 
     public function body(){
         // body
+        DT_Porch_Public_Queries::restrict();
         $my_postid = get_option( PORCH_LANDING_META_KEY . '_home_page' );
         if ( 'publish' !== get_post_status( $my_postid ) ) {
             echo 'No post found';
